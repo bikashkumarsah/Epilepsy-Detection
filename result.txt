@@ -1,0 +1,74 @@
+======================================================================
+📊 FINAL EVALUATION ACROSS ALL TESTED FOLDS
+======================================================================
+Segment-based Metrics:
+   - Accuracy:    98.65%
+   - Sensitivity: 89.66% (Seizure segments)
+   - Specificity: 99.23% (Normal segments)
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.99      0.99      0.99    692428
+     Seizure       0.88      0.90      0.89     44604
+
+    accuracy                           0.99    737032
+   macro avg       0.94      0.94      0.94    737032
+weighted avg       0.99      0.99      0.99    737032
+
+
+Event-based Metrics (L=3):
+   - Sensitivity: 98.88% (177/179 seizures detected)
+   - False Detection Rate (FDR): 1.14 / hour
+   - Mean Latency: 3.60 seconds
+
+======================================================================
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> 
+
+
+second run with advance analysis
+======================================================================
+📊 FINAL EVALUATION ACROSS ALL TESTED FOLDS
+======================================================================
+Segment-based Metrics:
+   - Accuracy:    99.47%
+   - Sensitivity: 90.43% (Seizure segments)
+   - Specificity: 99.85% (Normal segments)
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       1.00      1.00      1.00     35831
+     Seizure       0.96      0.90      0.93      1495
+
+    accuracy                           0.99     37326
+   macro avg       0.98      0.95      0.96     37326
+weighted avg       0.99      0.99      0.99     37326
+
+
+Event-based Metrics (L=3):
+   - Sensitivity: 100.00% (10/10 seizures detected)
+   - False Detection Rate (FDR): 0.05 / hour
+   - Mean Latency: 1.63 seconds
+
+======================================================================
+
+======================================================================
+🔬 RUNNING ADVANCED ANALYSIS
+======================================================================
+Loading model from trained_models\chb01_final_model.pth for analysis...
+
+Analyzing a sample seizure window...
+
+📂 Loading data for subject: chb01
+   ✅ Loaded 219 ictal and 24639 interictal windows.
+   📊 Saved interpretability plot to analysis_results\seizure_window_analysis.png
+
+Analyzing a sample normal window...
+   📊 Saved interpretability plot to analysis_results\normal_window_analysis.png
+
+🔍 Analyzing whole file: chb01_15.edf for subject chb01...
+   📊 Saved whole-file timeline to analysis_results\chb01_15_timeline.png
+
+🔍 Analyzing whole file: chb01_02.edf for subject chb01...
+   📊 Saved whole-file timeline to analysis_results\chb01_02_timeline.png
