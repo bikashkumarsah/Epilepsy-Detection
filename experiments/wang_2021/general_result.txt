@@ -1,0 +1,656 @@
+python main_generalized.py
+🧠 GENERALIZED EEG EPILEPSY DETECTION TRAINING
+Training one model on multiple patients to test on unseen patients.
+======================================================================
+Training Patients: ['chb06', 'chb23', 'chb08', 'chb01', 'chb04', 'chb10', 'chb14', 'chb02', 'chb03', 'chb07', 'chb17', 'chb21', 'chb11', 'chb20', 'chb05', 'chb18', 'chb15', 'chb09']
+Validation Patients: ['chb16', 'chb24', 'chb12']
+Test Patients: ['chb13', 'chb22', 'chb19']
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+
+🚀 Starting Training on 18 patients...
+Epoch 1/100 | Train Loss: 0.1988 | Val Acc: 78.17%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 78.17%)
+Epoch 2/100 | Train Loss: 0.1433 | Val Acc: 81.19%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 81.19%)
+Epoch 3/100 | Train Loss: 0.1214 | Val Acc: 81.98%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 81.98%)
+Epoch 4/100 | Train Loss: 0.1059 | Val Acc: 74.66%
+Epoch 5/100 | Train Loss: 0.0958 | Val Acc: 83.22%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 83.22%)
+Epoch 6/100 | Train Loss: 0.0872 | Val Acc: 83.68%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 83.68%)
+Epoch 7/100 | Train Loss: 0.0797 | Val Acc: 85.40%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 85.40%)
+Epoch 8/100 | Train Loss: 0.0748 | Val Acc: 81.88%
+Epoch 9/100 | Train Loss: 0.0694 | Val Acc: 89.70%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 89.70%)
+Epoch 10/100 | Train Loss: 0.0662 | Val Acc: 85.25%
+Epoch 11/100 | Train Loss: 0.0611 | Val Acc: 86.99%
+Epoch 12/100 | Train Loss: 0.0581 | Val Acc: 86.87%
+Epoch 13/100 | Train Loss: 0.0554 | Val Acc: 89.64%
+Epoch 14/100 | Train Loss: 0.0527 | Val Acc: 79.63%
+Epoch 15/100 | Train Loss: 0.0497 | Val Acc: 85.16%
+Epoch 16/100 | Train Loss: 0.0458 | Val Acc: 89.52%
+Epoch 17/100 | Train Loss: 0.0461 | Val Acc: 80.16%
+Epoch 18/100 | Train Loss: 0.0435 | Val Acc: 87.16%
+Epoch 19/100 | Train Loss: 0.0410 | Val Acc: 87.01%
+Epoch 20/100 | Train Loss: 0.0391 | Val Acc: 89.94%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 89.94%)
+Epoch 21/100 | Train Loss: 0.0391 | Val Acc: 86.94%
+Epoch 22/100 | Train Loss: 0.0369 | Val Acc: 82.08%
+Epoch 23/100 | Train Loss: 0.0365 | Val Acc: 83.83%
+Epoch 24/100 | Train Loss: 0.0347 | Val Acc: 88.68%
+Epoch 25/100 | Train Loss: 0.0343 | Val Acc: 81.71%
+Epoch 26/100 | Train Loss: 0.0320 | Val Acc: 87.58%
+Epoch 27/100 | Train Loss: 0.0329 | Val Acc: 73.25%
+Epoch 28/100 | Train Loss: 0.0315 | Val Acc: 86.75%
+Epoch 29/100 | Train Loss: 0.0311 | Val Acc: 85.09%
+Epoch 30/100 | Train Loss: 0.0302 | Val Acc: 84.67%
+Epoch 31/100 | Train Loss: 0.0294 | Val Acc: 86.27%
+Epoch 32/100 | Train Loss: 0.0275 | Val Acc: 87.86%
+Epoch 33/100 | Train Loss: 0.0278 | Val Acc: 88.61%
+Epoch 34/100 | Train Loss: 0.0270 | Val Acc: 86.55%
+Epoch 35/100 | Train Loss: 0.0260 | Val Acc: 87.57%
+Epoch 36/100 | Train Loss: 0.0240 | Val Acc: 89.48%
+Epoch 37/100 | Train Loss: 0.0253 | Val Acc: 80.02%
+Epoch 38/100 | Train Loss: 0.0258 | Val Acc: 87.23%
+Epoch 39/100 | Train Loss: 0.0242 | Val Acc: 87.43%
+Epoch 40/100 | Train Loss: 0.0240 | Val Acc: 87.35%
+Epoch 41/100 | Train Loss: 0.0220 | Val Acc: 89.11%
+Epoch 42/100 | Train Loss: 0.0219 | Val Acc: 91.31%
+   ✅ New best model saved to generalized_model.pth (Val Acc: 91.31%)
+Epoch 43/100 | Train Loss: 0.0214 | Val Acc: 87.01%
+Epoch 44/100 | Train Loss: 0.0211 | Val Acc: 87.42%
+Epoch 45/100 | Train Loss: 0.0215 | Val Acc: 87.88%
+Epoch 46/100 | Train Loss: 0.0214 | Val Acc: 88.31%
+Epoch 47/100 | Train Loss: 0.0196 | Val Acc: 83.24%
+Epoch 48/100 | Train Loss: 0.0196 | Val Acc: 89.25%
+Epoch 49/100 | Train Loss: 0.0196 | Val Acc: 85.27%
+Epoch 50/100 | Train Loss: 0.0193 | Val Acc: 83.78%
+Epoch 51/100 | Train Loss: 0.0195 | Val Acc: 86.85%
+Epoch 52/100 | Train Loss: 0.0195 | Val Acc: 88.80%
+Epoch 53/100 | Train Loss: 0.0188 | Val Acc: 87.44%
+Epoch 54/100 | Train Loss: 0.0175 | Val Acc: 91.02%
+Epoch 55/100 | Train Loss: 0.0186 | Val Acc: 88.73%
+Epoch 56/100 | Train Loss: 0.0165 | Val Acc: 89.79%
+Epoch 57/100 | Train Loss: 0.0174 | Val Acc: 88.26%
+Epoch 58/100 | Train Loss: 0.0172 | Val Acc: 89.89%
+Epoch 59/100 | Train Loss: 0.0161 | Val Acc: 88.16%
+Epoch 60/100 | Train Loss: 0.0181 | Val Acc: 78.38%
+Epoch 61/100 | Train Loss: 0.0165 | Val Acc: 86.62%
+Epoch 62/100 | Train Loss: 0.0172 | Val Acc: 88.92%
+Epoch 63/100 | Train Loss: 0.0166 | Val Acc: 89.22%
+Epoch 64/100 | Train Loss: 0.0151 | Val Acc: 85.62%
+Epoch 65/100 | Train Loss: 0.0160 | Val Acc: 85.30%
+Epoch 66/100 | Train Loss: 0.0153 | Val Acc: 89.36%
+Epoch 67/100 | Train Loss: 0.0154 | Val Acc: 88.67%
+Epoch 68/100 | Train Loss: 0.0160 | Val Acc: 82.88%
+Epoch 69/100 | Train Loss: 0.0142 | Val Acc: 88.75%
+Epoch 70/100 | Train Loss: 0.0157 | Val Acc: 90.13%
+Epoch 71/100 | Train Loss: 0.0140 | Val Acc: 88.42%
+Epoch 72/100 | Train Loss: 0.0147 | Val Acc: 86.69%
+Epoch 73/100 | Train Loss: 0.0134 | Val Acc: 86.91%
+Epoch 74/100 | Train Loss: 0.0142 | Val Acc: 84.06%
+Epoch 75/100 | Train Loss: 0.0148 | Val Acc: 89.48%
+Epoch 76/100 | Train Loss: 0.0132 | Val Acc: 88.73%
+Epoch 77/100 | Train Loss: 0.0139 | Val Acc: 87.70%
+Epoch 78/100 | Train Loss: 0.0134 | Val Acc: 88.93%
+Epoch 79/100 | Train Loss: 0.0129 | Val Acc: 85.92%
+Epoch 80/100 | Train Loss: 0.0141 | Val Acc: 87.35%
+Epoch 81/100 | Train Loss: 0.0114 | Val Acc: 88.99%
+Epoch 82/100 | Train Loss: 0.0148 | Val Acc: 89.93%
+Epoch 83/100 | Train Loss: 0.0122 | Val Acc: 90.50%
+Epoch 84/100 | Train Loss: 0.0128 | Val Acc: 88.02%
+Epoch 85/100 | Train Loss: 0.0135 | Val Acc: 85.01%
+Epoch 86/100 | Train Loss: 0.0119 | Val Acc: 89.59%
+Epoch 87/100 | Train Loss: 0.0126 | Val Acc: 85.42%
+Epoch 88/100 | Train Loss: 0.0114 | Val Acc: 88.61%
+Epoch 89/100 | Train Loss: 0.0122 | Val Acc: 87.33%
+Epoch 90/100 | Train Loss: 0.0113 | Val Acc: 90.94%
+Epoch 91/100 | Train Loss: 0.0114 | Val Acc: 88.06%
+Epoch 92/100 | Train Loss: 0.0129 | Val Acc: 90.37%
+Epoch 93/100 | Train Loss: 0.0116 | Val Acc: 90.85%
+Epoch 94/100 | Train Loss: 0.0118 | Val Acc: 88.71%
+Epoch 95/100 | Train Loss: 0.0122 | Val Acc: 87.54%
+Epoch 96/100 | Train Loss: 0.0123 | Val Acc: 85.21%
+Epoch 97/100 | Train Loss: 0.0115 | Val Acc: 87.53%
+Epoch 98/100 | Train Loss: 0.0105 | Val Acc: 88.41%
+Epoch 99/100 | Train Loss: 0.0112 | Val Acc: 88.73%
+Epoch 100/100 | Train Loss: 0.0096 | Val Acc: 89.81%
+
+======================================================================
+📊 FINAL EVALUATION ON 3 UNSEEN PATIENTS
+======================================================================
+
+Classification Report (on unseen patients):
+              precision    recall  f1-score   support
+
+      Normal       0.89      0.96      0.93     14620
+     Seizure       0.69      0.40      0.51      2924
+
+    accuracy                           0.87     17544
+   macro avg       0.79      0.68      0.72     17544
+weighted avg       0.86      0.87      0.86     17544
+
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> 
+
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python main_generalized.py
+🧠 GENERALIZED EEG EPILEPSY DETECTION TRAINING (WITH ADVANCED STRATEGIES)
+======================================================================
+Training Patients: ['chb16', 'chb06', 'chb19', 'chb24', 'chb14', 'chb11', 'chb18', 'chb12', 'chb15', 'chb17', 'chb02', 'chb13', 'chb22', 'chb07', 'chb10', 'chb03', 'chb23', 'chb05']
+Validation Patients: ['chb20', 'chb08', 'chb09']
+Test Patients: ['chb01', 'chb04', 'chb21']
+🖥️  Using device: cuda
+
+Creating weighted sampler for balanced training...
+
+🚀 Starting Training with Focal Loss and Weighted Sampler...
+Epoch 1/100 | Train Loss: 0.0095 | Val Loss: 0.0204 | Val Acc: 93.89%
+   ✅ New best model saved to generalized_model_advanced.pth (Val Loss: 0.0204)
+Epoch 2/100 | Train Loss: 0.0058 | Val Loss: 0.0403 | Val Acc: 86.65%
+Epoch 3/100 | Train Loss: 0.0046 | Val Loss: 0.0404 | Val Acc: 85.94%
+Epoch 4/100 | Train Loss: 0.0039 | Val Loss: 0.0404 | Val Acc: 90.95%
+Epoch 5/100 | Train Loss: 0.0035 | Val Loss: 0.0463 | Val Acc: 87.37%
+Epoch 6/100 | Train Loss: 0.0031 | Val Loss: 0.0525 | Val Acc: 86.74%
+Epoch 7/100 | Train Loss: 0.0028 | Val Loss: 0.1452 | Val Acc: 60.45%
+Epoch 8/100 | Train Loss: 0.0026 | Val Loss: 0.1232 | Val Acc: 72.56%
+Epoch 9/100 | Train Loss: 0.0024 | Val Loss: 0.0423 | Val Acc: 93.29%
+Epoch 10/100 | Train Loss: 0.0022 | Val Loss: 0.0568 | Val Acc: 86.94%
+Epoch 11/100 | Train Loss: 0.0022 | Val Loss: 0.2677 | Val Acc: 53.54%
+Epoch 12/100 | Train Loss: 0.0021 | Val Loss: 0.0591 | Val Acc: 91.70%
+Epoch 13/100 | Train Loss: 0.0020 | Val Loss: 0.0557 | Val Acc: 87.86%
+Epoch 14/100 | Train Loss: 0.0019 | Val Loss: 0.0571 | Val Acc: 91.21%
+Epoch 15/100 | Train Loss: 0.0018 | Val Loss: 0.0699 | Val Acc: 87.68%
+Epoch 16/100 | Train Loss: 0.0017 | Val Loss: 0.0569 | Val Acc: 88.05%
+Epoch 17/100 | Train Loss: 0.0016 | Val Loss: 0.1045 | Val Acc: 80.98%
+Epoch 18/100 | Train Loss: 0.0016 | Val Loss: 0.0746 | Val Acc: 86.07%
+Epoch 19/100 | Train Loss: 0.0016 | Val Loss: 0.0684 | Val Acc: 90.64%
+Epoch 20/100 | Train Loss: 0.0015 | Val Loss: 0.0634 | Val Acc: 89.41%
+Epoch 21/100 | Train Loss: 0.0015 | Val Loss: 0.0916 | Val Acc: 80.48%
+Epoch 22/100 | Train Loss: 0.0014 | Val Loss: 0.0646 | Val Acc: 89.94%
+Epoch 23/100 | Train Loss: 0.0014 | Val Loss: 0.0885 | Val Acc: 85.00%
+Epoch 24/100 | Train Loss: 0.0013 | Val Loss: 0.0958 | Val Acc: 85.40%
+Epoch 25/100 | Train Loss: 0.0013 | Val Loss: 0.1061 | Val Acc: 82.28%
+Epoch 26/100 | Train Loss: 0.0013 | Val Loss: 0.1029 | Val Acc: 84.57%
+Epoch 27/100 | Train Loss: 0.0012 | Val Loss: 0.0859 | Val Acc: 87.88%
+Epoch 28/100 | Train Loss: 0.0012 | Val Loss: 0.0926 | Val Acc: 85.28%
+Epoch 29/100 | Train Loss: 0.0012 | Val Loss: 0.0840 | Val Acc: 86.49%
+Epoch 30/100 | Train Loss: 0.0012 | Val Loss: 0.0886 | Val Acc: 85.21%
+Epoch 31/100 | Train Loss: 0.0011 | Val Loss: 0.1234 | Val Acc: 78.85%
+Epoch 32/100 | Train Loss: 0.0011 | Val Loss: 0.1015 | Val Acc: 83.97%
+Epoch 33/100 | Train Loss: 0.0011 | Val Loss: 0.0792 | Val Acc: 91.35%
+Epoch 34/100 | Train Loss: 0.0011 | Val Loss: 0.0670 | Val Acc: 90.99%
+Epoch 35/100 | Train Loss: 0.0011 | Val Loss: 0.0966 | Val Acc: 87.59%
+Epoch 36/100 | Train Loss: 0.0010 | Val Loss: 0.0731 | Val Acc: 91.39%
+Epoch 37/100 | Train Loss: 0.0010 | Val Loss: 0.1443 | Val Acc: 77.91%
+Epoch 38/100 | Train Loss: 0.0010 | Val Loss: 0.0633 | Val Acc: 92.21%
+Epoch 39/100 | Train Loss: 0.0010 | Val Loss: 0.0896 | Val Acc: 87.06%
+Epoch 40/100 | Train Loss: 0.0010 | Val Loss: 0.0667 | Val Acc: 90.22%
+Epoch 41/100 | Train Loss: 0.0010 | Val Loss: 0.0868 | Val Acc: 88.91%
+Epoch 42/100 | Train Loss: 0.0010 | Val Loss: 0.0879 | Val Acc: 86.08%
+Epoch 43/100 | Train Loss: 0.0009 | Val Loss: 0.0908 | Val Acc: 86.77%
+Epoch 44/100 | Train Loss: 0.0009 | Val Loss: 0.0795 | Val Acc: 90.20%
+Epoch 45/100 | Train Loss: 0.0009 | Val Loss: 0.0779 | Val Acc: 89.33%
+Epoch 46/100 | Train Loss: 0.0009 | Val Loss: 0.1234 | Val Acc: 82.80%
+Epoch 47/100 | Train Loss: 0.0009 | Val Loss: 0.1015 | Val Acc: 86.11%
+Epoch 48/100 | Train Loss: 0.0009 | Val Loss: 0.1309 | Val Acc: 80.79%
+Epoch 49/100 | Train Loss: 0.0009 | Val Loss: 0.0808 | Val Acc: 91.64%
+Epoch 50/100 | Train Loss: 0.0008 | Val Loss: 0.0836 | Val Acc: 89.04%
+Epoch 51/100 | Train Loss: 0.0009 | Val Loss: 0.0884 | Val Acc: 89.87%
+Epoch 52/100 | Train Loss: 0.0008 | Val Loss: 0.0948 | Val Acc: 86.38%
+Epoch 53/100 | Train Loss: 0.0008 | Val Loss: 0.1273 | Val Acc: 82.83%
+Epoch 54/100 | Train Loss: 0.0008 | Val Loss: 0.1057 | Val Acc: 86.15%
+Epoch 55/100 | Train Loss: 0.0008 | Val Loss: 0.1035 | Val Acc: 86.90%
+Epoch 56/100 | Train Loss: 0.0008 | Val Loss: 0.0778 | Val Acc: 91.31%
+Epoch 57/100 | Train Loss: 0.0008 | Val Loss: 0.0953 | Val Acc: 86.17%
+Epoch 58/100 | Train Loss: 0.0008 | Val Loss: 0.0848 | Val Acc: 88.60%
+Epoch 59/100 | Train Loss: 0.0007 | Val Loss: 0.1025 | Val Acc: 88.93%
+Epoch 60/100 | Train Loss: 0.0008 | Val Loss: 0.1159 | Val Acc: 85.00%
+Epoch 61/100 | Train Loss: 0.0008 | Val Loss: 0.0813 | Val Acc: 90.49%
+Epoch 62/100 | Train Loss: 0.0007 | Val Loss: 0.1239 | Val Acc: 85.05%
+Epoch 63/100 | Train Loss: 0.0007 | Val Loss: 0.0943 | Val Acc: 88.46%
+Epoch 64/100 | Train Loss: 0.0008 | Val Loss: 0.0940 | Val Acc: 90.45%
+Epoch 65/100 | Train Loss: 0.0007 | Val Loss: 0.0881 | Val Acc: 91.95%
+Epoch 66/100 | Train Loss: 0.0007 | Val Loss: 0.0916 | Val Acc: 88.76%
+Epoch 67/100 | Train Loss: 0.0007 | Val Loss: 0.0841 | Val Acc: 91.39%
+Epoch 68/100 | Train Loss: 0.0007 | Val Loss: 0.0925 | Val Acc: 90.82%
+Epoch 69/100 | Train Loss: 0.0007 | Val Loss: 0.1081 | Val Acc: 86.28%
+Epoch 70/100 | Train Loss: 0.0007 | Val Loss: 0.1132 | Val Acc: 84.06%
+Epoch 71/100 | Train Loss: 0.0007 | Val Loss: 0.0913 | Val Acc: 89.42%
+Epoch 72/100 | Train Loss: 0.0007 | Val Loss: 0.1182 | Val Acc: 84.20%
+Epoch 73/100 | Train Loss: 0.0007 | Val Loss: 0.0885 | Val Acc: 89.00%
+Epoch 74/100 | Train Loss: 0.0007 | Val Loss: 0.0854 | Val Acc: 94.33%
+Epoch 75/100 | Train Loss: 0.0007 | Val Loss: 0.0672 | Val Acc: 91.82%
+Epoch 76/100 | Train Loss: 0.0007 | Val Loss: 0.0926 | Val Acc: 88.51%
+Epoch 77/100 | Train Loss: 0.0006 | Val Loss: 0.0905 | Val Acc: 92.70%
+Epoch 78/100 | Train Loss: 0.0007 | Val Loss: 0.1027 | Val Acc: 88.31%
+Epoch 79/100 | Train Loss: 0.0006 | Val Loss: 0.1128 | Val Acc: 85.62%
+Epoch 80/100 | Train Loss: 0.0006 | Val Loss: 0.0955 | Val Acc: 88.60%
+Epoch 81/100 | Train Loss: 0.0006 | Val Loss: 0.1017 | Val Acc: 88.13%
+Epoch 82/100 | Train Loss: 0.0006 | Val Loss: 0.1037 | Val Acc: 87.97%
+Epoch 83/100 | Train Loss: 0.0006 | Val Loss: 0.0816 | Val Acc: 92.21%
+Epoch 84/100 | Train Loss: 0.0006 | Val Loss: 0.1009 | Val Acc: 88.08%
+Epoch 85/100 | Train Loss: 0.0006 | Val Loss: 0.0819 | Val Acc: 90.31%
+Epoch 86/100 | Train Loss: 0.0006 | Val Loss: 0.0905 | Val Acc: 89.82%
+Epoch 87/100 | Train Loss: 0.0006 | Val Loss: 0.0981 | Val Acc: 87.32%
+Epoch 88/100 | Train Loss: 0.0006 | Val Loss: 0.1074 | Val Acc: 86.23%
+Epoch 89/100 | Train Loss: 0.0006 | Val Loss: 0.1276 | Val Acc: 85.74%
+Epoch 90/100 | Train Loss: 0.0006 | Val Loss: 0.1111 | Val Acc: 87.50%
+Epoch 91/100 | Train Loss: 0.0006 | Val Loss: 0.0974 | Val Acc: 90.73%
+Epoch 92/100 | Train Loss: 0.0006 | Val Loss: 0.0881 | Val Acc: 90.93%
+Epoch 93/100 | Train Loss: 0.0006 | Val Loss: 0.1149 | Val Acc: 87.51%
+Epoch 94/100 | Train Loss: 0.0006 | Val Loss: 0.0909 | Val Acc: 90.51%
+Epoch 95/100 | Train Loss: 0.0006 | Val Loss: 0.0902 | Val Acc: 91.35%
+Epoch 96/100 | Train Loss: 0.0006 | Val Loss: 0.1090 | Val Acc: 87.03%
+Epoch 97/100 | Train Loss: 0.0006 | Val Loss: 0.0907 | Val Acc: 89.38%
+Epoch 98/100 | Train Loss: 0.0006 | Val Loss: 0.0748 | Val Acc: 91.89%
+Epoch 99/100 | Train Loss: 0.0006 | Val Loss: 0.0950 | Val Acc: 90.54%
+Epoch 100/100 | Train Loss: 0.0006 | Val Loss: 0.0966 | Val Acc: 88.80%
+
+======================================================================
+📊 FINAL EVALUATION ON 3 UNSEEN PATIENTS
+======================================================================
+
+Classification Report (on unseen patients):
+              precision    recall  f1-score   support
+
+      Normal       0.97      1.00      0.98     93782
+     Seizure       0.62      0.12      0.21      3068
+
+    accuracy                           0.97     96850
+   macro avg       0.80      0.56      0.60     96850
+weighted avg       0.96      0.97      0.96     96850
+
+
+Creating weighted sampler for balanced training...
+
+🏗️  Using Hybrid CNN-LSTM-Attention Model with Dropout=0.5
+
+🚀 Starting Training with Focal Loss and Weighted Sampler...
+Epoch 1/100 | Train Loss: 0.0099 | Val Loss: 0.0435 | Val Acc: 79.16%
+   ✅ New best model saved (Val Loss: 0.0435)
+Epoch 2/100 | Train Loss: 0.0064 | Val Loss: 0.0274 | Val Acc: 89.49%
+   ✅ New best model saved (Val Loss: 0.0274)
+Epoch 3/100 | Train Loss: 0.0053 | Val Loss: 0.0366 | Val Acc: 87.57%
+   Val loss did not improve. Patience: 1/10
+Epoch 4/100 | Train Loss: 0.0047 | Val Loss: 0.0811 | Val Acc: 75.35%
+   Val loss did not improve. Patience: 2/10
+Epoch 5/100 | Train Loss: 0.0043 | Val Loss: 0.0290 | Val Acc: 91.03%
+   Val loss did not improve. Patience: 3/10
+Epoch 6/100 | Train Loss: 0.0041 | Val Loss: 0.0337 | Val Acc: 90.74%
+   Val loss did not improve. Patience: 4/10
+Epoch 7/100 | Train Loss: 0.0039 | Val Loss: 0.0314 | Val Acc: 92.29%
+   Val loss did not improve. Patience: 5/10
+Epoch 8/100 | Train Loss: 0.0038 | Val Loss: 0.0389 | Val Acc: 86.92%
+   Val loss did not improve. Patience: 6/10
+Epoch 9/100 | Train Loss: 0.0037 | Val Loss: 0.0693 | Val Acc: 77.46%
+   Val loss did not improve. Patience: 7/10
+Epoch 10/100 | Train Loss: 0.0036 | Val Loss: 0.0766 | Val Acc: 76.19%
+   Val loss did not improve. Patience: 8/10
+Epoch 11/100 | Train Loss: 0.0036 | Val Loss: 0.0882 | Val Acc: 74.13%
+   Val loss did not improve. Patience: 9/10
+Epoch 12/100 | Train Loss: 0.0035 | Val Loss: 0.0465 | Val Acc: 87.47%
+   Val loss did not improve. Patience: 10/10
+   🛑 Early stopping triggered at epoch 12.
+
+======================================================================
+📊 FINAL EVALUATION ON 3 UNSEEN PATIENTS
+======================================================================
+
+Classification Report (on unseen patients):
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.99      0.99     93782
+     Seizure       0.65      0.33      0.44      3068
+
+    accuracy                           0.97     96850
+   macro avg       0.81      0.66      0.71     96850
+weighted avg       0.97      0.97      0.97     96850
+
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> ^C
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021>
+
+ (STREAMING PIPELINE WITH ADVANCED STRATEGIES)
+======================================================================
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+
+Setting up data generators...
+
+🏗️  Using Upgraded Hybrid CNN-LSTM-Attention Model
+
+🚀 Starting Training...
+Epoch 1/50 | Train Loss: 0.0010 | Val Loss: 0.2109
+   ✅ New best model saved to generalized_model_final.pth (Val Loss: 0.2109)
+Epoch 2/50 | Train Loss: 0.0045 | Val Loss: 0.3319
+   Val loss did not improve. Patience: 1/15
+Epoch 3/50 | Train Loss: 0.0040 | Val Loss: 0.1469
+   ✅ New best model saved to generalized_model_final.pth (Val Loss: 0.1469)
+Epoch 4/50 | Train Loss: 0.0047 | Val Loss: 0.4757
+   Val loss did not improve. Patience: 1/15
+Epoch 5/50 | Train Loss: 0.0027 | Val Loss: 0.0589
+   ✅ New best model saved to generalized_model_final.pth (Val Loss: 0.0589)
+Epoch 6/50 | Train Loss: 0.0091 | Val Loss: 0.3303
+   Val loss did not improve. Patience: 1/15
+Epoch 7/50 | Train Loss: 0.0043 | Val Loss: 1.0859
+   Val loss did not improve. Patience: 2/15
+Epoch 8/50 | Train Loss: 0.0033 | Val Loss: 0.3319
+   Val loss did not improve. Patience: 3/15
+Epoch 9/50 | Train Loss: 0.0039 | Val Loss: 0.1014
+   Val loss did not improve. Patience: 4/15
+Epoch 10/50 | Train Loss: 0.0066 | Val Loss: 0.0382
+   ✅ New best model saved to generalized_model_final.pth (Val Loss: 0.0382)
+Epoch 11/50 | Train Loss: 0.0023 | Val Loss: 0.1880
+   Val loss did not improve. Patience: 1/15
+Epoch 12/50 | Train Loss: 0.0039 | Val Loss: 0.0562
+   Val loss did not improve. Patience: 2/15
+Epoch 13/50 | Train Loss: 0.0054 | Val Loss: 0.1672
+   Val loss did not improve. Patience: 3/15
+Epoch 14/50 | Train Loss: 0.0021 | Val Loss: 0.0685
+   Val loss did not improve. Patience: 4/15
+Epoch 15/50 | Train Loss: 0.0045 | Val Loss: 0.0815
+   Val loss did not improve. Patience: 5/15
+Epoch 16/50 | Train Loss: 0.0057 | Val Loss: 0.2233
+   Val loss did not improve. Patience: 6/15
+Epoch 17/50 | Train Loss: 0.0019 | Val Loss: 0.0581
+   Val loss did not improve. Patience: 7/15
+Epoch 18/50 | Train Loss: 0.0008 | Val Loss: 0.1076
+   Val loss did not improve. Patience: 8/15
+Epoch 19/50 | Train Loss: 0.0043 | Val Loss: 0.0080
+   ✅ New best model saved to generalized_model_final.pth (Val Loss: 0.0080)
+Epoch 20/50 | Train Loss: 0.0051 | Val Loss: 0.0737
+   Val loss did not improve. Patience: 1/15
+Epoch 21/50 | Train Loss: 0.0019 | Val Loss: 0.1844
+   Val loss did not improve. Patience: 2/15
+Epoch 22/50 | Train Loss: 0.0030 | Val Loss: 0.4421
+   Val loss did not improve. Patience: 3/15
+Epoch 23/50 | Train Loss: 0.0014 | Val Loss: 0.2930
+   Val loss did not improve. Patience: 4/15
+Epoch 24/50 | Train Loss: 0.0120 | Val Loss: 0.1707
+   Val loss did not improve. Patience: 5/15
+Epoch 25/50 | Train Loss: 0.0032 | Val Loss: 0.1936
+   Val loss did not improve. Patience: 6/15
+Epoch 26/50 | Train Loss: 0.0022 | Val Loss: 0.2338
+   Val loss did not improve. Patience: 7/15
+Epoch 27/50 | Train Loss: 0.0028 | Val Loss: 0.0610
+   Val loss did not improve. Patience: 8/15
+Epoch 28/50 | Train Loss: 0.0024 | Val Loss: 0.1582
+   Val loss did not improve. Patience: 9/15
+Epoch 29/50 | Train Loss: 0.0045 | Val Loss: 0.0874
+   Val loss did not improve. Patience: 10/15
+Epoch 30/50 | Train Loss: 0.0026 | Val Loss: 0.4433
+   Val loss did not improve. Patience: 11/15
+Epoch 31/50 | Train Loss: 0.0046 | Val Loss: 0.2334
+   Val loss did not improve. Patience: 12/15
+Epoch 32/50 | Train Loss: 0.0069 | Val Loss: 0.0672
+   Val loss did not improve. Patience: 13/15
+Epoch 33/50 | Train Loss: 0.0085 | Val Loss: 0.1594
+   Val loss did not improve. Patience: 14/15
+Epoch 34/50 | Train Loss: 0.0071 | Val Loss: 0.0358
+   Val loss did not improve. Patience: 15/15
+   🛑 Early stopping triggered at epoch 34.
+
+======================================================================
+📊 FINAL EVALUATION ON UNSEEN PATIENTS
+======================================================================
+Finding optimal decision threshold on validation set...
+   ✅ Best F1-score threshold found: 0.89
+
+Evaluating on test set with optimal threshold...
+
+Classification Report (on unseen patients with optimized threshold):
+              precision    recall  f1-score   support
+
+      Normal       0.97      1.00      0.98     93572
+     Seizure       0.24      0.05      0.08      2970
+
+    accuracy                           0.97     96542
+   macro avg       0.61      0.52      0.53     96542
+weighted avg       0.95      0.97      0.96     96542
+
+
++ ~~~~~~
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python main_generalized.py     
+🧠 GENERALIZED TRAINING (SPECTROGRAM + CNN-LSTM-ATTENTION)
+======================================================================
+Training Patients: ['chb16', 'chb06', 'chb19', 'chb24', 'chb14', 'chb11', 'chb18', 'chb12', 'chb15', 'chb17', 'chb02', 'chb13', 'chb22', 'chb07', 'chb10', 'chb03', 'chb23', 'chb05']
+Validation Patients: ['chb20', 'chb08', 'chb09']
+Test Patients: ['chb01', 'chb04', 'chb21']
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+
+Setting up data generators...
+
+🏗️  Using Spectrogram + CNN-LSTM-Attention Model
+
+🚀 Starting Training...
+Epoch 1/50 | Train Loss: 0.0039 | Val Loss: 0.5253
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.5253)
+Epoch 2/50 | Train Loss: 0.0051 | Val Loss: 0.5133
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.5133)
+Epoch 3/50 | Train Loss: 0.0068 | Val Loss: 0.5478
+   Val loss did not improve. Patience: 1/15
+Epoch 4/50 | Train Loss: 0.0019 | Val Loss: 0.4975
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.4975)
+Epoch 5/50 | Train Loss: 0.0046 | Val Loss: 0.1930
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.1930)
+Epoch 6/50 | Train Loss: 0.0056 | Val Loss: 0.1243
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.1243)
+Epoch 7/50 | Train Loss: 0.0080 | Val Loss: 0.0916
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0916)
+Epoch 8/50 | Train Loss: 0.0109 | Val Loss: 0.1104
+   Val loss did not improve. Patience: 1/15
+Epoch 9/50 | Train Loss: 0.0052 | Val Loss: 0.1842
+   Val loss did not improve. Patience: 2/15
+Epoch 10/50 | Train Loss: 0.0059 | Val Loss: 0.2859
+   Val loss did not improve. Patience: 3/15
+Epoch 11/50 | Train Loss: 0.0103 | Val Loss: 0.4593
+   Val loss did not improve. Patience: 4/15
+Epoch 12/50 | Train Loss: 0.0052 | Val Loss: 0.1264
+   Val loss did not improve. Patience: 5/15
+Epoch 13/50 | Train Loss: 0.0057 | Val Loss: 0.4498
+   Val loss did not improve. Patience: 6/15
+Epoch 14/50 | Train Loss: 0.0082 | Val Loss: 0.0454
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0454)
+Epoch 15/50 | Train Loss: 0.0059 | Val Loss: 0.1093
+   Val loss did not improve. Patience: 1/15
+Epoch 16/50 | Train Loss: 0.0078 | Val Loss: 0.5774
+   Val loss did not improve. Patience: 2/15
+Epoch 17/50 | Train Loss: 0.0060 | Val Loss: 0.0478
+   Val loss did not improve. Patience: 3/15
+Epoch 18/50 | Train Loss: 0.0069 | Val Loss: 0.1840
+   Val loss did not improve. Patience: 4/15
+Epoch 19/50 | Train Loss: 0.0043 | Val Loss: 0.1956
+   Val loss did not improve. Patience: 5/15
+Epoch 20/50 | Train Loss: 0.0037 | Val Loss: 0.5688
+   Val loss did not improve. Patience: 6/15
+Epoch 21/50 | Train Loss: 0.0051 | Val Loss: 0.1032
+   Val loss did not improve. Patience: 7/15
+Epoch 22/50 | Train Loss: 0.0017 | Val Loss: 0.3323
+   Val loss did not improve. Patience: 8/15
+Epoch 23/50 | Train Loss: 0.0047 | Val Loss: 0.5568
+   Val loss did not improve. Patience: 9/15
+Epoch 24/50 | Train Loss: 0.0079 | Val Loss: 0.0194
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0194)
+Epoch 25/50 | Train Loss: 0.0072 | Val Loss: 0.0398
+   Val loss did not improve. Patience: 1/15
+Epoch 26/50 | Train Loss: 0.0065 | Val Loss: 0.4995
+   Val loss did not improve. Patience: 2/15
+Epoch 27/50 | Train Loss: 0.0077 | Val Loss: 0.0493
+   Val loss did not improve. Patience: 3/15
+Epoch 28/50 | Train Loss: 0.0098 | Val Loss: 0.4308
+   Val loss did not improve. Patience: 4/15
+Epoch 29/50 | Train Loss: 0.0049 | Val Loss: 0.1351
+   Val loss did not improve. Patience: 5/15
+Epoch 30/50 | Train Loss: 0.0061 | Val Loss: 0.1479
+   Val loss did not improve. Patience: 6/15
+Epoch 31/50 | Train Loss: 0.0092 | Val Loss: 0.0007
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0007)
+Epoch 32/50 | Train Loss: 0.0049 | Val Loss: 0.1598
+   Val loss did not improve. Patience: 1/15
+Epoch 33/50 | Train Loss: 0.0058 | Val Loss: 0.3951
+   Val loss did not improve. Patience: 2/15
+Epoch 34/50 | Train Loss: 0.0011 | Val Loss: 0.1227
+   Val loss did not improve. Patience: 3/15
+Epoch 35/50 | Train Loss: 0.0042 | Val Loss: 0.5496
+   Val loss did not improve. Patience: 4/15
+Epoch 36/50 | Train Loss: 0.0046 | Val Loss: 0.4772
+   Val loss did not improve. Patience: 5/15
+Epoch 37/50 | Train Loss: 0.0058 | Val Loss: 0.1205
+   Val loss did not improve. Patience: 6/15
+Epoch 38/50 | Train Loss: 0.0120 | Val Loss: 0.2147
+   Val loss did not improve. Patience: 7/15
+Epoch 39/50 | Train Loss: 0.0066 | Val Loss: 0.4285
+   Val loss did not improve. Patience: 8/15
+Epoch 40/50 | Train Loss: 0.0041 | Val Loss: 0.1380
+   Val loss did not improve. Patience: 9/15
+Epoch 41/50 | Train Loss: 0.0086 | Val Loss: 0.0095
+   Val loss did not improve. Patience: 10/15
+Epoch 42/50 | Train Loss: 0.0062 | Val Loss: 0.5381
+   Val loss did not improve. Patience: 11/15
+Epoch 43/50 | Train Loss: 0.0074 | Val Loss: 0.5147
+   Val loss did not improve. Patience: 12/15
+Epoch 44/50 | Train Loss: 0.0037 | Val Loss: 0.7207
+   Val loss did not improve. Patience: 13/15
+Epoch 45/50 | Train Loss: 0.0078 | Val Loss: 0.1430
+   Val loss did not improve. Patience: 14/15
+Epoch 46/50 | Train Loss: 0.0090 | Val Loss: 0.4551
+   Val loss did not improve. Patience: 15/15
+   🛑 Early stopping triggered at epoch 46.
+
+======================================================================
+📊 FINAL EVALUATION ON UNSEEN PATIENTS
+======================================================================
+Finding optimal decision threshold on validation set...
+   ✅ Best F1-score threshold found: 0.57
+
+Evaluating on test set with optimal threshold...
+
+Classification Report (on unseen patients with optimized threshold):
+              precision    recall  f1-score   support
+
+      Normal       0.96      0.00      0.01     93782
+     Seizure       0.03      1.00      0.06      3068
+
+    accuracy                           0.03     96850
+   macro avg       0.50      0.50      0.03     96850
+weighted avg       0.93      0.03      0.01     96850
+
+
+
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python main_generalized.py
+🧠 GENERALIZED TRAINING (SPECTROGRAM + CNN-LSTM-ATTENTION)
+======================================================================
+Training Patients: ['chb16', 'chb06', 'chb19', 'chb24', 'chb14', 'chb11', 'chb18', 'chb12', 'chb15', 'chb17', 'chb02', 'chb13', 'chb22', 'chb07', 'chb10', 'chb03', 'chb23', 'chb05']
+Validation Patients: ['chb20', 'chb08', 'chb09']
+Test Patients: ['chb01', 'chb04', 'chb21']
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+
+Setting up data generators...
+
+🏗️  Using Spectrogram + CNN-LSTM-Attention Model
+
+🚀 Starting Training...
+Epoch 1/50 | Train Loss: 0.0100 | Val Loss: 1.1001
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 1.1001)
+Epoch 2/50 | Train Loss: 0.0143 | Val Loss: 1.1164
+   Val loss did not improve. Patience: 1/15
+Epoch 3/50 | Train Loss: 0.0143 | Val Loss: 0.9348
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.9348)
+Epoch 4/50 | Train Loss: 0.0029 | Val Loss: 1.1222
+   Val loss did not improve. Patience: 1/15
+Epoch 5/50 | Train Loss: 0.0086 | Val Loss: 0.2222
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.2222)
+Epoch 6/50 | Train Loss: 0.0141 | Val Loss: 0.1116
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.1116)
+Epoch 7/50 | Train Loss: 0.0179 | Val Loss: 0.2525
+   Val loss did not improve. Patience: 1/15
+Epoch 8/50 | Train Loss: 0.0216 | Val Loss: 0.1698
+   Val loss did not improve. Patience: 2/15
+Epoch 9/50 | Train Loss: 0.0067 | Val Loss: 0.3123
+   Val loss did not improve. Patience: 3/15
+Epoch 10/50 | Train Loss: 0.0118 | Val Loss: 0.5480
+   Val loss did not improve. Patience: 4/15
+Epoch 11/50 | Train Loss: 0.0174 | Val Loss: 1.1368
+   Val loss did not improve. Patience: 5/15
+Epoch 12/50 | Train Loss: 0.0160 | Val Loss: 0.2462
+   Val loss did not improve. Patience: 6/15
+Epoch 13/50 | Train Loss: 0.0098 | Val Loss: 0.2553
+   Val loss did not improve. Patience: 7/15
+Epoch 14/50 | Train Loss: 0.0190 | Val Loss: 0.0418
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0418)
+Epoch 15/50 | Train Loss: 0.0145 | Val Loss: 0.2069
+   Val loss did not improve. Patience: 1/15
+Epoch 16/50 | Train Loss: 0.0216 | Val Loss: 0.2241
+   Val loss did not improve. Patience: 2/15
+Epoch 17/50 | Train Loss: 0.0125 | Val Loss: 0.0822
+   Val loss did not improve. Patience: 3/15
+Epoch 18/50 | Train Loss: 0.0161 | Val Loss: 0.3231
+   Val loss did not improve. Patience: 4/15
+Epoch 19/50 | Train Loss: 0.0087 | Val Loss: 0.2432
+   Val loss did not improve. Patience: 5/15
+Epoch 20/50 | Train Loss: 0.0054 | Val Loss: 1.1265
+   Val loss did not improve. Patience: 6/15
+Epoch 21/50 | Train Loss: 0.0098 | Val Loss: 0.1653
+   Val loss did not improve. Patience: 7/15
+Epoch 22/50 | Train Loss: 0.0029 | Val Loss: 0.5479
+   Val loss did not improve. Patience: 8/15
+Epoch 23/50 | Train Loss: 0.0059 | Val Loss: 1.1435
+   Val loss did not improve. Patience: 9/15
+Epoch 24/50 | Train Loss: 0.0212 | Val Loss: 0.0040
+   ✅ New best model saved to generalized_model_spectrogram_final.pth (Val Loss: 0.0040)
+Epoch 25/50 | Train Loss: 0.0097 | Val Loss: 0.5069
+   Val loss did not improve. Patience: 1/15
+Epoch 26/50 | Train Loss: 0.0132 | Val Loss: 1.0978
+   Val loss did not improve. Patience: 2/15
+Epoch 27/50 | Train Loss: 0.0166 | Val Loss: 0.0865
+   Val loss did not improve. Patience: 3/15
+Epoch 28/50 | Train Loss: 0.0191 | Val Loss: 1.0961
+   Val loss did not improve. Patience: 4/15
+Epoch 29/50 | Train Loss: 0.0056 | Val Loss: 0.2513
+   Val loss did not improve. Patience: 5/15
+Epoch 30/50 | Train Loss: 0.0083 | Val Loss: 0.3252
+   Val loss did not improve. Patience: 6/15
+Epoch 31/50 | Train Loss: 0.0204 | Val Loss: 0.0053
+   Val loss did not improve. Patience: 7/15
+Epoch 32/50 | Train Loss: 0.0093 | Val Loss: 0.2775
+   Val loss did not improve. Patience: 8/15
+Epoch 33/50 | Train Loss: 0.0122 | Val Loss: 0.9900
+   Val loss did not improve. Patience: 9/15
+Epoch 34/50 | Train Loss: 0.0029 | Val Loss: 0.6672
+   Val loss did not improve. Patience: 10/15
+Epoch 35/50 | Train Loss: 0.0086 | Val Loss: 1.1440
+   Val loss did not improve. Patience: 11/15
+Epoch 36/50 | Train Loss: 0.0075 | Val Loss: 0.8029
+   Val loss did not improve. Patience: 12/15
+Epoch 37/50 | Train Loss: 0.0117 | Val Loss: 0.2515
+   Val loss did not improve. Patience: 13/15
+Epoch 38/50 | Train Loss: 0.0274 | Val Loss: 1.2186
+   Val loss did not improve. Patience: 14/15
+Epoch 39/50 | Train Loss: 0.0138 | Val Loss: 1.1345
+   Val loss did not improve. Patience: 15/15
+   🛑 Early stopping triggered at epoch 39.
+
+======================================================================
+📊 FINAL EVALUATION ON UNSEEN PATIENTS
+======================================================================
+Finding optimal decision threshold on validation set...
+   ✅ Best F1-score threshold found: 0.75
+
+Evaluating on test set with optimal threshold...
+
+Classification Report (on unseen patients with optimized threshold):
+              precision    recall  f1-score   support
+
+      Normal       0.93      0.06      0.12     93782
+     Seizure       0.03      0.85      0.06      3068
+
+    accuracy                           0.09     96850
+   macro avg       0.48      0.46      0.09     96850
+weighted avg       0.90      0.09      0.12     96850

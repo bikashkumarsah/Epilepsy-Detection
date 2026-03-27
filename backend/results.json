@@ -1,0 +1,30 @@
+{
+  "patient_specific": {
+    "patient_results": [],
+    "overall_metrics": {
+      "overall_accuracy": 98.65,
+      "overall_sensitivity": 89.66,
+      "overall_specificity": 99.23,
+      "overall_event_sensitivity": 98.88,
+      "seizures_detected": 177,
+      "total_seizures": 179,
+      "overall_fdr": 1.14,
+      "mean_latency": 3.6
+    },
+    "type": "patient_specific"
+  },
+  "generalized": {
+    "train_subjects": [],
+    "test_subjects": [],
+    "accuracy": 92.83,
+    "sensitivity": 83.44,
+    "specificity": 93.05,
+    "event_sensitivity": 82.76,
+    "seizures_detected": 24,
+    "total_seizures": 29,
+    "fdr": 10.62,
+    "latency": 1.86,
+    "type": "generalized"
+  },
+  "last_updated": "2026-03-27 16:52:18"
+}

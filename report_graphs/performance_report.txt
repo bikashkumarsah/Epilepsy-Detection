@@ -1,0 +1,45 @@
+
+EEG SEIZURE DETECTION SYSTEM - PERFORMANCE REPORT
+================================================
+
+DATASET INFORMATION:
+- Database: CHB-MIT Scalp EEG Database
+- Total Patients: 24 (chb01-chb24)
+- Total Seizures: 188 (Patient-Specific), 29 (Generalized)
+
+PATIENT-SPECIFIC MODELS PERFORMANCE:
+- Overall Accuracy: 98.37%
+- Overall Sensitivity: 82.37%
+- Overall Specificity: 99.02%
+- Overall Precision: 78.0%
+- Event Sensitivity: 98.94%
+- Seizures Detected: 186/188
+- False Detection Rate: 1.26/hour
+- Mean Latency: 2.51 seconds
+
+GENERALIZED MODEL PERFORMANCE:
+- Overall Accuracy: 92.83%
+- Overall Sensitivity: 83.44%
+- Overall Specificity: 93.05%
+- Overall Precision: 22.0%
+- Event Sensitivity: 82.76%
+- Seizures Detected: 24/29
+- False Detection Rate: 10.62/hour
+- Mean Latency: 1.86 seconds
+
+CLINICAL SIGNIFICANCE:
+- Patient-specific models show superior performance with 98.4% accuracy
+- Low false detection rate of 1.26/hour for patient-specific models
+- Fast detection with mean latency of 2.51 seconds
+- High seizure detection rate: 98.9% of seizures detected
+
+GENERATED VISUALIZATIONS:
+1. performance_comparison.png - Overall model comparison
+2. roc_curves.png - ROC curve analysis
+3. auc_comparison.png - AUC comparison
+4. classification_distribution.png - Classification distribution
+5. cross_patient_performance.png - Individual patient performance
+6. clinical_metrics_summary.png - Clinical metrics overview
+7. system_overview_dashboard.png - Comprehensive dashboard
+
+Report generated on: 2025-07-05 14:51:56

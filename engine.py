@@ -1,320 +1,242 @@
+# file: engine.py
+
 """
-Training and evaluation utilities for patient-specific seizure detection.
+Contains the core training and evaluation engine, which implements the
+patient-specific, event-based K-fold cross-validation and the
+RS-DA (Random Selection & Data Augmentation) training strategy
+from Wang et al. (2021).
 """
 
-import copy
-import os
-import random
-from collections import defaultdict
-from typing import Any, Dict, List, Sequence, Tuple
-
-import numpy as np
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
+import numpy as np
+import random
+from collections import defaultdict
+import os 
 
-from dataset import EEGDataset
 from model import StackedCNN1D
-
-WindowSample = Tuple[np.ndarray, Dict[str, Any]]
-Prediction = Dict[str, Any]
-
+from dataset import EEGDataset
 
 def custom_collate_fn(batch):
-    """Batch tensors while keeping sample metadata as a plain list."""
+    """
+    Custom collate function to handle batches of data with metadata.
+    This function correctly batches the tensor data while keeping the
+    metadata as a simple list of dictionaries.
+    """
+    # Separate the batch into windows, labels, and metadata
     windows = [item[0] for item in batch]
     labels = [item[1] for item in batch]
     metadata = [item[2] for item in batch]
-
+    
+    # Use torch.stack to create a batch tensor for windows and labels
     windows_batch = torch.stack(windows)
     labels_batch = torch.stack(labels)
+    
+    # Return the batched tensors and the list of metadata dictionaries
     return windows_batch, labels_batch, metadata
 
 
-def _build_loader(data: Sequence[WindowSample], batch_size: int, shuffle: bool) -> DataLoader:
-    return DataLoader(
-        EEGDataset(list(data)),
-        batch_size=batch_size,
-        shuffle=shuffle,
-        collate_fn=custom_collate_fn,
-    )
 
-
-def _split_interictal_folds(interictal_data: Sequence[WindowSample], num_folds: int) -> List[List[WindowSample]]:
-    shuffled = list(interictal_data)
-    random.shuffle(shuffled)
-
-    folds: List[List[WindowSample]] = [[] for _ in range(num_folds)]
-    for index, sample in enumerate(shuffled):
-        folds[index % num_folds].append(sample)
-
-    return folds
-
-
-def _sample_balanced_training_data(
-    train_ictal_data: Sequence[WindowSample],
-    train_interictal_data: Sequence[WindowSample],
-) -> List[WindowSample]:
-    balanced_train_data = list(train_ictal_data)
-    if not train_ictal_data or not train_interictal_data:
-        return balanced_train_data
-
-    sample_size = min(len(train_ictal_data), len(train_interictal_data))
-    if len(train_interictal_data) > sample_size:
-        sampled_interictal = random.sample(list(train_interictal_data), sample_size)
-    else:
-        sampled_interictal = list(train_interictal_data)
-
-    balanced_train_data.extend(sampled_interictal)
-    random.shuffle(balanced_train_data)
-    return balanced_train_data
-
-
-def _train_one_epoch(
-    model: StackedCNN1D,
-    train_data: Sequence[WindowSample],
-    criterion: nn.Module,
-    optimizer: torch.optim.Optimizer,
-    device: torch.device,
-    batch_size: int,
-) -> float:
-    if not train_data:
-        return float("nan")
-
-    model.train()
-    loader = _build_loader(train_data, batch_size=batch_size, shuffle=True)
-    running_loss = 0.0
-
-    for windows, labels, _ in loader:
-        windows = windows.to(device)
-        labels = labels.to(device)
-
-        optimizer.zero_grad()
-        outputs = model(windows)
-        loss = criterion(outputs, labels)
-        loss.backward()
-        optimizer.step()
-
-        running_loss += loss.item() * labels.size(0)
-
-    return running_loss / len(train_data)
-
-
-def _evaluate_model(
-    model: StackedCNN1D,
-    test_data: Sequence[WindowSample],
-    device: torch.device,
-    batch_size: int,
-) -> List[Prediction]:
-    if not test_data:
-        return []
-
-    model.eval()
-    predictions: List[Prediction] = []
-    loader = _build_loader(test_data, batch_size=batch_size, shuffle=False)
-
-    with torch.no_grad():
-        for windows, labels, metadata in loader:
-            windows = windows.to(device)
-            labels = labels.to(device)
-            outputs = model(windows)
-            predicted = outputs.argmax(dim=1)
-
-            for index in range(len(labels)):
-                predictions.append(
-                    {
-                        "true_label": labels[index].item(),
-                        "pred_label": predicted[index].item(),
-                        "file": metadata[index]["file"],
-                        "start_sample": metadata[index]["start_sample"],
-                        "seizure_id": metadata[index]["seizure_id"],
-                    }
-                )
-
-    return predictions
-
-
-def _compute_prediction_accuracy(predictions: Sequence[Prediction]) -> float:
-    if not predictions:
-        return 0.0
-
-    correct = sum(pred["true_label"] == pred["pred_label"] for pred in predictions)
-    return correct / len(predictions)
-
-
-def train_and_evaluate_patient(
-    patient_id,
-    processor,
-    device,
-    epochs=30,
-    lr=0.001,
-    batch_size=32,
-    models_dir=None,
-):
+def train_and_evaluate_patient(patient_id, processor, device, epochs=30, lr=0.001, batch_size=32,models_dir=None):
     """
-    Train and evaluate a patient-specific model with seizure-based cross-validation.
-    """
-    ictal_data, interictal_data, all_seizures = processor.load_subject_data(
-        patient_id,
-        for_training=True,
-        use_chunked=True,
-    )
+    Implements the full patient-specific training and evaluation pipeline.
 
+    This function encapsulates the two key contributions of the paper's method:
+    1.  **Event-based K-fold Cross-Validation:** The model is trained K times,
+        where K is the number of seizures. Each time, one seizure event is
+        held out for testing, ensuring that every seizure is evaluated.
+    2.  **RS-DA Strategy:** During training, each batch is balanced by randomly
+        selecting a subset of interictal (normal) samples to match the number
+        of augmented ictal (seizure) samples.
+
+    Args:
+        patient_id (str): The identifier of the patient to train/evaluate.
+        processor (CHBMITDataProcessor): The data processor instance.
+        device (torch.device): The device to run training on ('cpu' or 'cuda').
+        epochs (int): Number of training epochs for each fold.
+        lr (float): Learning rate for the Adam optimizer.
+        batch_size (int): The size of mini-batches for training.
+
+    Returns:
+        tuple: A tuple containing:
+            - list: A flat list of all prediction results from all test folds.
+            - list: A list of seizure information for the patient.
+    """
+    # 1. Load all data for the patient, with ictal augmentation enabled.
+    ictal_data, interictal_data, all_seizures = processor.load_subject_data(patient_id, for_training=True)
+    
+    # Group ictal data by seizure event to facilitate K-fold splitting.
     seizures_dict = defaultdict(list)
-    for window, metadata in ictal_data:
-        seizures_dict[metadata["seizure_id"]].append((window, metadata))
-
+    for window, meta in ictal_data:
+        seizures_dict[meta['seizure_id']].append((window, meta))
+    
     seizure_ids = list(seizures_dict.keys())
-    num_folds = len(seizure_ids)
-    if num_folds < 2:
-        print(f"   Subject {patient_id} has fewer than 2 seizures ({num_folds}). Skipping CV.")
-        return None, all_seizures
+    K = len(seizure_ids)
+    if K < 2:
+        print(f"   ⚠️ Subject {patient_id} has fewer than 2 seizures ({K}). Skipping K-fold CV.")
+        return None, None
 
-    interictal_folds = _split_interictal_folds(interictal_data, num_folds)
+    # Split interictal data into K parts for the cross-validation folds.
+    random.shuffle(interictal_data)
+    fold_size = len(interictal_data) // K
+    interictal_folds = []
+    for i in range(K):
+        start = i * fold_size
+        # For the last fold, take all remaining elements
+        end = (i + 1) * fold_size if i < K - 1 else len(interictal_data)
+        interictal_folds.append(interictal_data[start:end])
+
     all_fold_results = []
-    best_model_state = None
-    best_fold_accuracy = -1.0
+    
+    print(f"\n🚀 Starting {K}-Fold Cross-Validation for patient {patient_id}...")
 
-    print(f"\nStarting {num_folds}-fold cross-validation for subject {patient_id}...")
-
-    for fold_index, test_seizure_id in enumerate(seizure_ids):
-        print(f"\n--- Fold {fold_index + 1}/{num_folds} ---")
-
-        train_seizure_ids = [seizure_id for seizure_id in seizure_ids if seizure_id != test_seizure_id]
-        train_ictal_data = [item for seizure_id in train_seizure_ids for item in seizures_dict[seizure_id]]
-        test_ictal_data = seizures_dict[test_seizure_id]
-        train_interictal_data = [
-            item
-            for index, fold in enumerate(interictal_folds)
-            if index != fold_index
-            for item in fold
-        ]
-        test_interictal_data = list(interictal_folds[fold_index])
-
-        print(f"   Train: {len(train_ictal_data)} ictal, {len(train_interictal_data)} interictal")
-        print(f"   Test:  {len(test_ictal_data)} ictal, {len(test_interictal_data)} interictal")
-
-        if not train_ictal_data or not train_interictal_data:
-            print("   Skipping fold because the training split does not contain both classes.")
-            continue
-
+    # 2. Begin Event-based K-fold Cross-Validation Loop
+    for k in range(K):
+        print(f"\n--- Fold {k+1}/{K} ---")
+        
         model = StackedCNN1D(n_channels=23, n_classes=2).to(device)
         optimizer = torch.optim.Adam(model.parameters(), lr=lr)
         criterion = nn.CrossEntropyLoss()
 
-        for epoch_index in range(epochs):
-            balanced_train_data = _sample_balanced_training_data(
-                train_ictal_data,
-                train_interictal_data,
-            )
-            epoch_loss = _train_one_epoch(
-                model,
-                balanced_train_data,
-                criterion,
-                optimizer,
-                device,
-                batch_size,
-            )
+        # a. Create Train/Test splits for the current fold
+        test_seizure_id = seizure_ids[k]
+        train_seizure_ids = [sid for sid in seizure_ids if sid != test_seizure_id]
+        
+        train_ictal_data = [item for sid in train_seizure_ids for item in seizures_dict[sid]]
+        test_ictal_data = seizures_dict[test_seizure_id]
 
-            if (epoch_index + 1) in {1, epochs} or (epoch_index + 1) % 10 == 0:
-                print(f"     Epoch {epoch_index + 1}/{epochs} - loss: {epoch_loss:.4f}")
+        train_interictal_data = [item for i, fold in enumerate(interictal_folds) if i != k for item in fold]
+        test_interictal_data = list(interictal_folds[k])
 
-        fold_predictions = _evaluate_model(
-            model,
-            test_ictal_data + test_interictal_data,
-            device,
-            batch_size,
-        )
+        print(f"   Train: {len(train_ictal_data)} ictal, {len(train_interictal_data)} interictal samples")
+        print(f"   Test:  {len(test_ictal_data)} ictal, {len(test_interictal_data)} interictal samples")
+
+        # b. Training Loop with RS-DA Strategy
+        model.train()
+        for epoch in range(epochs):
+            # RS-DA: Randomly select interictal data to match ictal data size
+            random.shuffle(train_interictal_data)
+            balanced_interictal_train = train_interictal_data[:len(train_ictal_data)]
+            
+            balanced_train_data = train_ictal_data + balanced_interictal_train
+            random.shuffle(balanced_train_data)
+            
+            # Manual batching for training
+            for i in range(0, len(balanced_train_data), batch_size):
+                batch_data = balanced_train_data[i:i + batch_size]
+                windows = torch.FloatTensor(np.array([item[0] for item in batch_data])).to(device)
+                labels = torch.LongTensor([item[1]['label'] for item in batch_data]).to(device)
+                
+                optimizer.zero_grad()
+                outputs = model(windows)
+                loss = criterion(outputs, labels)
+                loss.backward()
+                optimizer.step()
+
+            if (epoch + 1) % 10 == 0:
+                print(f"     Epoch {epoch+1}/{epochs} complete.")
+        
+        # c. Evaluation on the held-out fold
+        model.eval()
+        fold_predictions = []
+        with torch.no_grad():
+            test_data = test_ictal_data + test_interictal_data
+            test_loader = DataLoader(
+                EEGDataset(test_data), 
+                batch_size=batch_size, 
+                shuffle=False, 
+                collate_fn=custom_collate_fn
+            )
+            
+            for windows, labels, metadata in test_loader:
+                windows, labels = windows.to(device), labels.to(device)
+                outputs = model(windows)
+                _, predicted = torch.max(outputs.data, 1)
+                
+                for i in range(len(labels)):
+                    fold_predictions.append({
+                        'true_label': labels[i].item(),
+                        'pred_label': predicted[i].item(),
+                        'file': metadata[i]['file'],
+                        'start_sample': metadata[i]['start_sample'],
+                        'seizure_id': metadata[i]['seizure_id']
+                    })
         all_fold_results.append(fold_predictions)
 
-        fold_accuracy = _compute_prediction_accuracy(fold_predictions)
-        print(f"   Fold accuracy: {fold_accuracy * 100:.2f}%")
-
-        if fold_accuracy >= best_fold_accuracy:
-            best_fold_accuracy = fold_accuracy
-            best_model_state = copy.deepcopy(model.state_dict())
-
-    if models_dir and best_model_state is not None:
-        os.makedirs(models_dir, exist_ok=True)
-        model_save_path = os.path.join(models_dir, f"{patient_id}_best_model.pth")
-        torch.save(best_model_state, model_save_path)
-        print(f"   Saved best fold model to {model_save_path}")
-
-    if not all_fold_results:
-        return None, all_seizures
+        if k == K - 1 and models_dir:
+            model_save_path = os.path.join(models_dir, f"{patient_id}_final_model.pth")
+            torch.save(model.state_dict(), model_save_path)
+            print(f"   💾 Saved final model for patient {patient_id} to {model_save_path}")
 
     return all_fold_results, all_seizures
-
-
-def calculate_event_metrics(
-    predictions_by_file,
-    L=3,
-    sampling_rate=256,
-    window_size_samples=512,
-):
+        
+   
+def calculate_event_metrics(predictions_by_file, L=3, sampling_rate=256):
     """
-    Calculate event-based metrics after post-processing with L consecutive alarms.
+    Calculates event-based metrics (Sensitivity, FDR, Latency) using post-processing.
+
+    An event is detected if 'L' consecutive windows are classified as seizure.
+
+    Args:
+        predictions_by_file (dict): A dictionary mapping file names to lists of predictions.
+        L (int): The number of consecutive positive detections required for an alarm.
+        sampling_rate (int): The EEG sampling rate.
+
+    Returns:
+        tuple: A tuple containing (sensitivity, fdr, mean_latency, n_detected, n_total).
     """
     n_seizures_detected = 0
-    total_interictal_hours = 0.0
+    total_interictal_hours = 0
     false_detections = 0
     latencies = []
+    
     all_true_seizure_ids = set()
-    window_duration_sec = window_size_samples / sampling_rate
 
-    for file_name, predictions in predictions_by_file.items():
-        del file_name
-        predictions = sorted(predictions, key=lambda item: item["start_sample"])
-
-        seizure_predictions = defaultdict(list)
-        for prediction in predictions:
-            if prediction["seizure_id"]:
-                seizure_predictions[prediction["seizure_id"]].append(prediction)
-
-        all_true_seizure_ids.update(seizure_predictions.keys())
-        total_interictal_hours += (
-            sum(window_duration_sec for prediction in predictions if not prediction["seizure_id"]) / 3600.0
-        )
+    for file, preds in predictions_by_file.items():
+        preds.sort(key=lambda x: x['start_sample'])
+        
+        true_seizures_in_file = {p['seizure_id'] for p in preds if p['seizure_id']}
+        all_true_seizure_ids.update(true_seizures_in_file)
+        
+        interictal_duration_sec = sum(2.0 for p in preds if not p['seizure_id'])
+        total_interictal_hours += interictal_duration_sec / 3600.0
 
         detection_streak = 0
         detected_in_file = set()
 
-        for prediction in predictions:
-            if prediction["pred_label"] == 1:
+        for i in range(len(preds)):
+            if preds[i]['pred_label'] == 1:
                 detection_streak += 1
             else:
                 detection_streak = 0
+            
+            if detection_streak >= L:
+                alarm_time_sample = preds[i]['start_sample']
+                is_tp = False
+                for seizure_id in true_seizures_in_file:
+                    seizure_preds = [p for p in preds if p['seizure_id'] == seizure_id]
+                    if not seizure_preds: continue
+                    seizure_start_sample = min(p['start_sample'] for p in seizure_preds)
+                    seizure_end_sample = max(p['start_sample'] for p in seizure_preds) + 512
 
-            if detection_streak < L:
-                continue
-
-            alarm_time_sample = prediction["start_sample"]
-            is_true_positive = False
-
-            for seizure_id, seizure_windows in seizure_predictions.items():
-                seizure_start_sample = min(item["start_sample"] for item in seizure_windows)
-                seizure_end_sample = (
-                    max(item["start_sample"] for item in seizure_windows) + window_size_samples
-                )
-
-                if seizure_start_sample <= alarm_time_sample <= seizure_end_sample:
-                    if seizure_id not in detected_in_file:
-                        latency = (alarm_time_sample - seizure_start_sample) / sampling_rate
-                        latencies.append(latency)
-                        detected_in_file.add(seizure_id)
-                    is_true_positive = True
-                    break
-
-            if not is_true_positive:
-                false_detections += 1
-
-            detection_streak = 0
-
+                    if seizure_start_sample <= alarm_time_sample <= seizure_end_sample:
+                        if seizure_id not in detected_in_file:
+                            latency = (alarm_time_sample - seizure_start_sample) / sampling_rate
+                            latencies.append(latency)
+                            detected_in_file.add(seizure_id)
+                        is_tp = True
+                        break
+                
+                if not is_tp:
+                    false_detections += 1
+                detection_streak = 0  # Reset after alarm
+        
         n_seizures_detected += len(detected_in_file)
 
     total_seizures = len(all_true_seizure_ids)
-    sensitivity = (n_seizures_detected / total_seizures) * 100 if total_seizures > 0 else 0.0
-    fdr = false_detections / total_interictal_hours if total_interictal_hours > 0 else 0.0
-    mean_latency = float(np.mean(latencies)) if latencies else float("nan")
+    sensitivity = (n_seizures_detected / total_seizures) * 100 if total_seizures > 0 else 0
+    fdr = false_detections / total_interictal_hours if total_interictal_hours > 0 else 0
+    mean_latency = np.mean(latencies) if latencies else float('nan')
 
     return sensitivity, fdr, mean_latency, n_seizures_detected, total_seizures

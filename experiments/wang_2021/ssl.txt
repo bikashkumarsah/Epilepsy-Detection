@@ -1,0 +1,441 @@
+  File "C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021\main_generalized.py", line 18, in <module>
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python pretrain.py
+🧠 STAGE 1: SELF-SUPERVISED PRE-TRAINING (Masked Autoencoder)
+======================================================================
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+
+🚀 Starting Pre-training on all 24 patients...
+Pre-train Epoch 1/50 | Reconstruction Loss: 280.2150
+Pre-train Epoch 2/50 | Reconstruction Loss: 124.4071
+Pre-train Epoch 3/50 | Reconstruction Loss: 431.1656
+Pre-train Epoch 4/50 | Reconstruction Loss: 226.4194
+Pre-train Epoch 5/50 | Reconstruction Loss: 179.2210
+Pre-train Epoch 6/50 | Reconstruction Loss: 543.8437
+Pre-train Epoch 7/50 | Reconstruction Loss: 179.9698
+Pre-train Epoch 8/50 | Reconstruction Loss: 144.7772
+Pre-train Epoch 9/50 | Reconstruction Loss: 611.1619
+Pre-train Epoch 10/50 | Reconstruction Loss: 222.9994
+Pre-train Epoch 11/50 | Reconstruction Loss: 181.0040
+Pre-train Epoch 12/50 | Reconstruction Loss: 381.3000
+Pre-train Epoch 13/50 | Reconstruction Loss: 383.6757
+Pre-train Epoch 14/50 | Reconstruction Loss: 579.0196
+Pre-train Epoch 15/50 | Reconstruction Loss: 408.5473
+Pre-train Epoch 16/50 | Reconstruction Loss: 154.2758
+Pre-train Epoch 17/50 | Reconstruction Loss: 142.8614
+Pre-train Epoch 18/50 | Reconstruction Loss: 442.3785
+Pre-train Epoch 19/50 | Reconstruction Loss: 573.0082
+Pre-train Epoch 20/50 | Reconstruction Loss: 513.3160
+Pre-train Epoch 21/50 | Reconstruction Loss: 475.7753
+Pre-train Epoch 22/50 | Reconstruction Loss: 401.1489
+Pre-train Epoch 23/50 | Reconstruction Loss: 287.0245
+Pre-train Epoch 24/50 | Reconstruction Loss: 141.8002
+Pre-train Epoch 25/50 | Reconstruction Loss: 459.9146
+Pre-train Epoch 26/50 | Reconstruction Loss: 156.8620
+Pre-train Epoch 27/50 | Reconstruction Loss: 103.0803
+Pre-train Epoch 28/50 | Reconstruction Loss: 452.4851
+Pre-train Epoch 29/50 | Reconstruction Loss: 303.3516
+Pre-train Epoch 30/50 | Reconstruction Loss: 129.0881
+Pre-train Epoch 31/50 | Reconstruction Loss: 288.7747
+Pre-train Epoch 32/50 | Reconstruction Loss: 119.0446
+Pre-train Epoch 33/50 | Reconstruction Loss: 396.4067
+Pre-train Epoch 34/50 | Reconstruction Loss: 323.2609
+Pre-train Epoch 35/50 | Reconstruction Loss: 154.7530
+Pre-train Epoch 36/50 | Reconstruction Loss: 119.8925
+Pre-train Epoch 37/50 | Reconstruction Loss: 318.0019
+Pre-train Epoch 38/50 | Reconstruction Loss: 271.9594
+Pre-train Epoch 39/50 | Reconstruction Loss: 114.5396
+Pre-train Epoch 40/50 | Reconstruction Loss: 261.8283
+Pre-train Epoch 41/50 | Reconstruction Loss: 83.8264
+Pre-train Epoch 42/50 | Reconstruction Loss: 181.3462
+Pre-train Epoch 43/50 | Reconstruction Loss: 255.6326
+Pre-train Epoch 44/50 | Reconstruction Loss: 209.4749
+Pre-train Epoch 45/50 | Reconstruction Loss: 163.6796
+Pre-train Epoch 46/50 | Reconstruction Loss: 93.2961
+Pre-train Epoch 47/50 | Reconstruction Loss: 162.5005
+Pre-train Epoch 48/50 | Reconstruction Loss: 222.5438
+Pre-train Epoch 49/50 | Reconstruction Loss: 110.9446
+Pre-train Epoch 50/50 | Reconstruction Loss: 138.8400
+
+✅ Pre-trained encoder saved to ssl_encoder_pretrained.pth
+
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python pretrain_contrastive.py
+🧠 STAGE 1: CONTRASTIVE PRE-TRAINING (SimCLR-like)
+======================================================================
+📋 CHB-MIT Data Processor Initialized.
+
+🚀 Starting Contrastive Pre-training...
+Pre-train Epoch 1/100 | Contrastive Loss: 0.0956
+Pre-train Epoch 2/100 | Contrastive Loss: 0.0828
+Pre-train Epoch 3/100 | Contrastive Loss: 0.0361
+Pre-train Epoch 4/100 | Contrastive Loss: 0.0444
+Pre-train Epoch 5/100 | Contrastive Loss: 0.0224
+Pre-train Epoch 6/100 | Contrastive Loss: 0.0223
+Pre-train Epoch 7/100 | Contrastive Loss: 0.0498
+Pre-train Epoch 8/100 | Contrastive Loss: 0.0214
+Pre-train Epoch 9/100 | Contrastive Loss: 0.0226
+Pre-train Epoch 10/100 | Contrastive Loss: 0.0297
+Pre-train Epoch 11/100 | Contrastive Loss: 0.0345
+Pre-train Epoch 12/100 | Contrastive Loss: 0.0205
+Pre-train Epoch 13/100 | Contrastive Loss: 0.0206
+Pre-train Epoch 14/100 | Contrastive Loss: 0.0250
+Pre-train Epoch 15/100 | Contrastive Loss: 0.0195
+Pre-train Epoch 16/100 | Contrastive Loss: 0.0150
+Pre-train Epoch 17/100 | Contrastive Loss: 0.0326
+Pre-train Epoch 18/100 | Contrastive Loss: 0.0281
+Pre-train Epoch 19/100 | Contrastive Loss: 0.0107
+Pre-train Epoch 20/100 | Contrastive Loss: 0.0114
+Pre-train Epoch 21/100 | Contrastive Loss: 0.0116
+Pre-train Epoch 22/100 | Contrastive Loss: 0.0125
+Pre-train Epoch 23/100 | Contrastive Loss: 0.0234
+Pre-train Epoch 24/100 | Contrastive Loss: 0.0090
+Pre-train Epoch 25/100 | Contrastive Loss: 0.0205
+Pre-train Epoch 26/100 | Contrastive Loss: 0.0144
+Pre-train Epoch 27/100 | Contrastive Loss: 0.0162
+Pre-train Epoch 28/100 | Contrastive Loss: 0.0090
+Pre-train Epoch 29/100 | Contrastive Loss: 0.0100
+Pre-train Epoch 30/100 | Contrastive Loss: 0.0087
+Pre-train Epoch 31/100 | Contrastive Loss: 0.0117
+Pre-train Epoch 32/100 | Contrastive Loss: 0.0230
+Pre-train Epoch 33/100 | Contrastive Loss: 0.0181
+Pre-train Epoch 34/100 | Contrastive Loss: 0.0096
+Pre-train Epoch 35/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 36/100 | Contrastive Loss: 0.0107
+Pre-train Epoch 37/100 | Contrastive Loss: 0.0098
+Pre-train Epoch 38/100 | Contrastive Loss: 0.0097
+Pre-train Epoch 39/100 | Contrastive Loss: 0.0089
+Pre-train Epoch 40/100 | Contrastive Loss: 0.0060
+Pre-train Epoch 41/100 | Contrastive Loss: 0.0085
+Pre-train Epoch 42/100 | Contrastive Loss: 0.0093
+Pre-train Epoch 43/100 | Contrastive Loss: 0.0079
+Pre-train Epoch 44/100 | Contrastive Loss: 0.0127
+Pre-train Epoch 45/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 46/100 | Contrastive Loss: 0.0145
+Pre-train Epoch 47/100 | Contrastive Loss: 0.0094
+Pre-train Epoch 48/100 | Contrastive Loss: 0.0068
+Pre-train Epoch 49/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 50/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 51/100 | Contrastive Loss: 0.0080
+Pre-train Epoch 52/100 | Contrastive Loss: 0.0161
+Pre-train Epoch 53/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 54/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 55/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 56/100 | Contrastive Loss: 0.0068
+Pre-train Epoch 57/100 | Contrastive Loss: 0.0062
+Pre-train Epoch 58/100 | Contrastive Loss: 0.0061
+Pre-train Epoch 59/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 60/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 61/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 62/100 | Contrastive Loss: 0.0051
+Pre-train Epoch 63/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 64/100 | Contrastive Loss: 0.0061
+Pre-train Epoch 65/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 66/100 | Contrastive Loss: 0.0113
+Pre-train Epoch 67/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 68/100 | Contrastive Loss: 0.0060
+Pre-train Epoch 69/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 70/100 | Contrastive Loss: 0.0054
+Pre-train Epoch 71/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 72/100 | Contrastive Loss: 0.0042
+Pre-train Epoch 73/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 74/100 | Contrastive Loss: 0.0052
+Pre-train Epoch 75/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 76/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 77/100 | Contrastive Loss: 0.0056
+Pre-train Epoch 78/100 | Contrastive Loss: 0.0043
+Pre-train Epoch 79/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 80/100 | Contrastive Loss: 0.0092
+Pre-train Epoch 81/100 | Contrastive Loss: 0.0046
+Pre-train Epoch 82/100 | Contrastive Loss: 0.0052
+Pre-train Epoch 83/100 | Contrastive Loss: 0.0055
+Pre-train Epoch 84/100 | Contrastive Loss: 0.0062
+Pre-train Epoch 85/100 | Contrastive Loss: 0.0045
+Pre-train Epoch 86/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 87/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 88/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 89/100 | Contrastive Loss: 0.0056
+Pre-train Epoch 90/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 91/100 | Contrastive Loss: 0.0054
+Pre-train Epoch 92/100 | Contrastive Loss: 0.0045
+Pre-train Epoch 93/100 | Contrastive Loss: 0.0066
+Pre-train Epoch 94/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 95/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 96/100 | Contrastive Loss: 0.0042
+Pre-train Epoch 97/100 | Contrastive Loss: 0.0053
+Pre-train Epoch 98/100 | Contrastive Loss: 0.0036
+Pre-train Epoch 99/100 | Contrastive Loss: 0.0048
+Pre-train Epoch 100/100 | Contrastive Loss: 0.0033
+
+✅ Contrastive pre-trained encoder saved to ssl_contrastive_encoder.pth
+======================================================================
+📋 CHB-MIT Data Processor Initialized.
+
+🚀 Starting Contrastive Pre-training...
+Pre-train Epoch 1/100 | Contrastive Loss: 0.0956
+Pre-train Epoch 2/100 | Contrastive Loss: 0.0828
+Pre-train Epoch 3/100 | Contrastive Loss: 0.0361
+Pre-train Epoch 4/100 | Contrastive Loss: 0.0444
+Pre-train Epoch 5/100 | Contrastive Loss: 0.0224
+Pre-train Epoch 6/100 | Contrastive Loss: 0.0223
+Pre-train Epoch 7/100 | Contrastive Loss: 0.0498
+Pre-train Epoch 8/100 | Contrastive Loss: 0.0214
+Pre-train Epoch 9/100 | Contrastive Loss: 0.0226
+Pre-train Epoch 10/100 | Contrastive Loss: 0.0297
+Pre-train Epoch 11/100 | Contrastive Loss: 0.0345
+Pre-train Epoch 12/100 | Contrastive Loss: 0.0205
+Pre-train Epoch 13/100 | Contrastive Loss: 0.0206
+Pre-train Epoch 14/100 | Contrastive Loss: 0.0250
+Pre-train Epoch 15/100 | Contrastive Loss: 0.0195
+Pre-train Epoch 16/100 | Contrastive Loss: 0.0150
+Pre-train Epoch 17/100 | Contrastive Loss: 0.0326
+Pre-train Epoch 18/100 | Contrastive Loss: 0.0281
+Pre-train Epoch 19/100 | Contrastive Loss: 0.0107
+Pre-train Epoch 20/100 | Contrastive Loss: 0.0114
+Pre-train Epoch 21/100 | Contrastive Loss: 0.0116
+Pre-train Epoch 22/100 | Contrastive Loss: 0.0125
+Pre-train Epoch 23/100 | Contrastive Loss: 0.0234
+Pre-train Epoch 24/100 | Contrastive Loss: 0.0090
+Pre-train Epoch 25/100 | Contrastive Loss: 0.0205
+Pre-train Epoch 26/100 | Contrastive Loss: 0.0144
+Pre-train Epoch 27/100 | Contrastive Loss: 0.0162
+Pre-train Epoch 28/100 | Contrastive Loss: 0.0090
+Pre-train Epoch 29/100 | Contrastive Loss: 0.0100
+Pre-train Epoch 30/100 | Contrastive Loss: 0.0087
+Pre-train Epoch 31/100 | Contrastive Loss: 0.0117
+Pre-train Epoch 32/100 | Contrastive Loss: 0.0230
+Pre-train Epoch 33/100 | Contrastive Loss: 0.0181
+Pre-train Epoch 34/100 | Contrastive Loss: 0.0096
+Pre-train Epoch 35/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 36/100 | Contrastive Loss: 0.0107
+Pre-train Epoch 37/100 | Contrastive Loss: 0.0098
+Pre-train Epoch 38/100 | Contrastive Loss: 0.0097
+Pre-train Epoch 39/100 | Contrastive Loss: 0.0089
+Pre-train Epoch 40/100 | Contrastive Loss: 0.0060
+Pre-train Epoch 41/100 | Contrastive Loss: 0.0085
+Pre-train Epoch 42/100 | Contrastive Loss: 0.0093
+Pre-train Epoch 43/100 | Contrastive Loss: 0.0079
+Pre-train Epoch 44/100 | Contrastive Loss: 0.0127
+Pre-train Epoch 45/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 46/100 | Contrastive Loss: 0.0145
+Pre-train Epoch 47/100 | Contrastive Loss: 0.0094
+Pre-train Epoch 48/100 | Contrastive Loss: 0.0068
+Pre-train Epoch 49/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 50/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 51/100 | Contrastive Loss: 0.0080
+Pre-train Epoch 52/100 | Contrastive Loss: 0.0161
+Pre-train Epoch 53/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 54/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 55/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 56/100 | Contrastive Loss: 0.0068
+Pre-train Epoch 57/100 | Contrastive Loss: 0.0062
+Pre-train Epoch 58/100 | Contrastive Loss: 0.0061
+Pre-train Epoch 59/100 | Contrastive Loss: 0.0083
+Pre-train Epoch 60/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 61/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 62/100 | Contrastive Loss: 0.0051
+Pre-train Epoch 63/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 64/100 | Contrastive Loss: 0.0061
+Pre-train Epoch 65/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 66/100 | Contrastive Loss: 0.0113
+Pre-train Epoch 67/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 68/100 | Contrastive Loss: 0.0060
+Pre-train Epoch 69/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 70/100 | Contrastive Loss: 0.0054
+Pre-train Epoch 71/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 72/100 | Contrastive Loss: 0.0042
+Pre-train Epoch 73/100 | Contrastive Loss: 0.0059
+Pre-train Epoch 74/100 | Contrastive Loss: 0.0052
+Pre-train Epoch 75/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 76/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 77/100 | Contrastive Loss: 0.0056
+Pre-train Epoch 78/100 | Contrastive Loss: 0.0043
+Pre-train Epoch 79/100 | Contrastive Loss: 0.0078
+Pre-train Epoch 80/100 | Contrastive Loss: 0.0092
+Pre-train Epoch 81/100 | Contrastive Loss: 0.0046
+Pre-train Epoch 82/100 | Contrastive Loss: 0.0052
+Pre-train Epoch 83/100 | Contrastive Loss: 0.0055
+Pre-train Epoch 84/100 | Contrastive Loss: 0.0062
+Pre-train Epoch 85/100 | Contrastive Loss: 0.0045
+Pre-train Epoch 86/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 87/100 | Contrastive Loss: 0.0040
+Pre-train Epoch 88/100 | Contrastive Loss: 0.0064
+Pre-train Epoch 89/100 | Contrastive Loss: 0.0056
+Pre-train Epoch 90/100 | Contrastive Loss: 0.0041
+Pre-train Epoch 91/100 | Contrastive Loss: 0.0054
+Pre-train Epoch 92/100 | Contrastive Loss: 0.0045
+Pre-train Epoch 93/100 | Contrastive Loss: 0.0066
+Pre-train Epoch 94/100 | Contrastive Loss: 0.0088
+Pre-train Epoch 95/100 | Contrastive Loss: 0.0050
+Pre-train Epoch 96/100 | Contrastive Loss: 0.0042
+Pre-train Epoch 97/100 | Contrastive Loss: 0.0053
+Pre-train Epoch 98/100 | Contrastive Loss: 0.0036
+Pre-train Epoch 99/100 | Contrastive Loss: 0.0048
+Pre-train Epoch 100/100 | Contrastive Loss: 0.0033
+
+✅ Contrastive pre-trained encoder saved to ssl_contrastive_encoder.pth
+(torch_env) PS C:\Users\Bikash sexy\Bikash\epilepsy_detection_wang_2021> python train_final_dann.py
+🧠 FINAL STAGE: DANN FINE-TUNING WITH PRE-TRAINED ENCODER
+======================================================================
+🖥️  Using device: cuda
+
+📋 CHB-MIT Data Processor Initialized.
+Loading data for all splits...
+
+📂 Loading data for subject: chb21 (chunked)
+   ✅ Subject chb21 loaded. Found 482 ictal and 10393 interictal windows.
+
+📂 Loading data for subject: chb12 (chunked)
+   ✅ Subject chb12 loaded. Found 4135 ictal and 39974 interictal windows.
+
+📂 Loading data for subject: chb24 (chunked)
+   ✅ Subject chb24 loaded. Found 1204 ictal and 36270 interictal windows.
+
+📂 Loading data for subject: chb18 (chunked)
+   ✅ Subject chb18 loaded. Found 764 ictal and 15374 interictal windows.
+
+📂 Loading data for subject: chb22 (chunked)
+   ✅ Subject chb22 loaded. Found 498 ictal and 16095 interictal windows.
+
+📂 Loading data for subject: chb14 (chunked)
+   ✅ Subject chb14 loaded. Found 390 ictal and 25110 interictal windows.
+
+📂 Loading data for subject: chb06 (chunked)
+   ✅ Subject chb06 loaded. Found 338 ictal and 96924 interictal windows.
+
+📂 Loading data for subject: chb11 (chunked)
+   ✅ Subject chb11 loaded. Found 1985 ictal and 6425 interictal windows.
+
+📂 Loading data for subject: chb10 (chunked)
+   ✅ Subject chb10 loaded. Found 1080 ictal and 50203 interictal windows.
+
+📂 Loading data for subject: chb07 (chunked)
+   ✅ Subject chb07 loaded. Found 791 ictal and 36534 interictal windows.
+
+📂 Loading data for subject: chb01 (chunked)
+   ✅ Subject chb01 loaded. Found 1067 ictal and 24639 interictal windows.
+
+📂 Loading data for subject: chb08 (chunked)
+   ✅ Subject chb08 loaded. Found 2264 ictal and 22938 interictal windows.
+
+📂 Loading data for subject: chb02 (chunked)
+   ✅ Subject chb02 loaded. Found 413 ictal and 11192 interictal windows.
+
+📂 Loading data for subject: chb20 (chunked)
+   ✅ Subject chb20 loaded. Found 499 ictal and 15309 interictal windows.
+
+📂 Loading data for subject: chb17 (chunked)
+   ✅ Subject chb17 loaded. Found 721 ictal and 10665 interictal windows.
+
+📂 Loading data for subject: chb13 (chunked)
+   ✅ Subject chb13 loaded. Found 1275 ictal and 24928 interictal windows.
+
+📂 Loading data for subject: chb23 (chunked)
+   ✅ Subject chb23 loaded. Found 1022 ictal and 24391 interictal windows.
+
+📂 Loading data for subject: chb15 (chunked)
+   ✅ Subject chb15 loaded. Found 4872 ictal and 54811 interictal windows.
+
+📂 Loading data for subject: chb16 (chunked)
+   ✅ Subject chb16 loaded. Found 168 ictal and 19755 interictal windows.
+
+📂 Loading data for subject: chb04 (chunked)
+   ✅ Subject chb04 loaded. Found 930 ictal and 58750 interictal windows.
+
+📂 Loading data for subject: chb09 (chunked)
+   ✅ Subject chb09 loaded. Found 670 ictal and 45908 interictal windows.
+
+📂 Loading data for subject: chb03 (chunked)
+   ✅ Subject chb03 loaded. Found 978 ictal and 17797 interictal windows.
+
+📂 Loading data for subject: chb19 (chunked)
+   ✅ Subject chb19 loaded. Found 571 ictal and 6953 interictal windows.
+
+📂 Loading data for subject: chb05 (chunked)
+   ✅ Subject chb05 loaded. Found 1368 ictal and 23118 interictal windows.
+✅ Pre-trained encoder loaded successfully.
+
+--- Starting DANN Training: Phase 1: Heads Only ---
+Epoch 1/15 [Phase 1: Heads Only] | Label Loss: 0.0211 | Domain Loss: 0.8254 | Val Loss: 0.0147 | LR: 0.001000
+   ✅ New best model saved (Val Loss: 0.0147)
+Epoch 2/15 [Phase 1: Heads Only] | Label Loss: 0.0187 | Domain Loss: 0.6479 | Val Loss: 0.0143 | LR: 0.001000
+   ✅ New best model saved (Val Loss: 0.0143)
+Epoch 3/15 [Phase 1: Heads Only] | Label Loss: 0.0177 | Domain Loss: 0.6091 | Val Loss: 0.0155 | LR: 0.001000
+   Val loss did not improve. Patience: 1/5
+Epoch 4/15 [Phase 1: Heads Only] | Label Loss: 0.0171 | Domain Loss: 0.5884 | Val Loss: 0.0151 | LR: 0.001000
+   Val loss did not improve. Patience: 2/5
+Epoch 5/15 [Phase 1: Heads Only] | Label Loss: 0.0166 | Domain Loss: 0.5739 | Val Loss: 0.0151 | LR: 0.001000
+   Val loss did not improve. Patience: 3/5
+Epoch 6/15 [Phase 1: Heads Only] | Label Loss: 0.0163 | Domain Loss: 0.5652 | Val Loss: 0.0147 | LR: 0.000200
+   Val loss did not improve. Patience: 4/5
+Epoch 7/15 [Phase 1: Heads Only] | Label Loss: 0.0150 | Domain Loss: 0.5324 | Val Loss: 0.0155 | LR: 0.000200
+   Val loss did not improve. Patience: 5/5
+   🛑 Early stopping triggered for Phase 1: Heads Only.
+
+Unfreezing last encoder block for end-to-end fine-tuning...
+
+--- Starting DANN Training: Phase 2: End-to-End ---
+Epoch 1/30 [Phase 2: End-to-End] | Label Loss: 0.0161 | Domain Loss: 1.5475 | Val Loss: 0.0263 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0263)
+Epoch 2/30 [Phase 2: End-to-End] | Label Loss: 0.0315 | Domain Loss: 15.9968 | Val Loss: 0.0228 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0228)
+Epoch 3/30 [Phase 2: End-to-End] | Label Loss: 0.0395 | Domain Loss: 26.9256 | Val Loss: 0.0189 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0189)
+Epoch 4/30 [Phase 2: End-to-End] | Label Loss: 0.0381 | Domain Loss: 23.6947 | Val Loss: 0.0179 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0179)
+Epoch 5/30 [Phase 2: End-to-End] | Label Loss: 0.0344 | Domain Loss: 16.9984 | Val Loss: 0.0181 | LR: 0.000010
+   Val loss did not improve. Patience: 1/7
+Epoch 6/30 [Phase 2: End-to-End] | Label Loss: 0.0325 | Domain Loss: 13.0389 | Val Loss: 0.0165 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0165)
+Epoch 7/30 [Phase 2: End-to-End] | Label Loss: 0.0335 | Domain Loss: 10.9405 | Val Loss: 0.0159 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0159)
+Epoch 8/30 [Phase 2: End-to-End] | Label Loss: 0.0313 | Domain Loss: 9.7387 | Val Loss: 0.0147 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0147)
+Epoch 9/30 [Phase 2: End-to-End] | Label Loss: 0.0277 | Domain Loss: 6.0026 | Val Loss: 0.0138 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0138)
+Epoch 10/30 [Phase 2: End-to-End] | Label Loss: 0.0259 | Domain Loss: 4.8066 | Val Loss: 0.0136 | LR: 0.000010
+   ✅ New best model saved (Val Loss: 0.0136)
+Epoch 11/30 [Phase 2: End-to-End] | Label Loss: 0.0249 | Domain Loss: 5.2541 | Val Loss: 0.0137 | LR: 0.000010
+   Val loss did not improve. Patience: 1/7
+Epoch 12/30 [Phase 2: End-to-End] | Label Loss: 0.0247 | Domain Loss: 5.2266 | Val Loss: 0.0138 | LR: 0.000010
+   Val loss did not improve. Patience: 2/7
+Epoch 13/30 [Phase 2: End-to-End] | Label Loss: 0.0246 | Domain Loss: 4.9521 | Val Loss: 0.0138 | LR: 0.000010
+   Val loss did not improve. Patience: 3/7
+Epoch 14/30 [Phase 2: End-to-End] | Label Loss: 0.0249 | Domain Loss: 5.8097 | Val Loss: 0.0137 | LR: 0.000005
+   Val loss did not improve. Patience: 4/7
+Epoch 15/30 [Phase 2: End-to-End] | Label Loss: 0.0247 | Domain Loss: 6.2375 | Val Loss: 0.0136 | LR: 0.000005
+   ✅ New best model saved (Val Loss: 0.0136)
+Epoch 16/30 [Phase 2: End-to-End] | Label Loss: 0.0244 | Domain Loss: 5.9446 | Val Loss: 0.0138 | LR: 0.000005
+   Val loss did not improve. Patience: 1/7
+Epoch 17/30 [Phase 2: End-to-End] | Label Loss: 0.0244 | Domain Loss: 5.8759 | Val Loss: 0.0140 | LR: 0.000005
+   Val loss did not improve. Patience: 2/7
+Epoch 18/30 [Phase 2: End-to-End] | Label Loss: 0.0246 | Domain Loss: 6.0869 | Val Loss: 0.0138 | LR: 0.000005
+   Val loss did not improve. Patience: 3/7
+Epoch 19/30 [Phase 2: End-to-End] | Label Loss: 0.0245 | Domain Loss: 6.2395 | Val Loss: 0.0139 | LR: 0.000003
+   Val loss did not improve. Patience: 4/7
+Epoch 20/30 [Phase 2: End-to-End] | Label Loss: 0.0245 | Domain Loss: 6.1472 | Val Loss: 0.0139 | LR: 0.000003
+   Val loss did not improve. Patience: 5/7
+Epoch 21/30 [Phase 2: End-to-End] | Label Loss: 0.0245 | Domain Loss: 6.2073 | Val Loss: 0.0138 | LR: 0.000003
+   Val loss did not improve. Patience: 6/7
+Epoch 22/30 [Phase 2: End-to-End] | Label Loss: 0.0245 | Domain Loss: 6.3823 | Val Loss: 0.0137 | LR: 0.000003
+   Val loss did not improve. Patience: 7/7
+   🛑 Early stopping triggered for Phase 2: End-to-End.
+
+======================================================================
+📊 FINAL EVALUATION ON UNSEEN PATIENTS
+   Using best model saved to: final_dann_ssl_model.pth
+======================================================================
+Finding optimal decision threshold on validation set...
+   ✅ Best F1-score threshold found: 0.34
+
+Evaluating on test set...
+
+Final Classification Report (SSL + DANN + Partial Fine-tuning):
+              precision    recall  f1-score   support
+
+      Normal       0.95      0.87      0.91     47868
+     Seizure       0.09      0.22      0.13      2917
+
+    accuracy                           0.83     50785
+   macro avg       0.52      0.55      0.52     50785
+weighted avg       0.90      0.83      0.86     50785

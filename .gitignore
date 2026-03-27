@@ -11,6 +11,14 @@ env/
 chb-mit-scalp-eeg-database-1.0.0/
 trained_models/
 analysis_results/
+result.txt
+generalized_result.txt
+*.pth
+
+# App-specific runtime output
+frontend/node_modules/
+backend/uploads/
+backend/results/
 
 # Notebook and IDE noise
 .ipynb_checkpoints/
